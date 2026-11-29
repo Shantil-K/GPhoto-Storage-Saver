@@ -6,7 +6,7 @@ Google Photos Quota Reclaim.
 The installer bundles:
 - The app itself (`source/`, plus its production `node_modules` — just `ws`,
   a pure-JS package with no native bindings, so it's safe to build on any OS)
-- `adb/` — the Windows platform-tools already checked into the repo root
+- `adb/` — Windows platform-tools, downloaded from Google during the build
 - A portable Windows Node.js runtime, so the target machine needs **no**
   separate Node.js install — only Google Chrome (or Chromium)
 

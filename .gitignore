@@ -38,3 +38,7 @@ Installer/appimage/dist/
 # macOS .app build artifacts (rebuild with Installer/mac/build.sh)
 Installer/mac/build/
 Installer/mac/dist/
+
+# Android platform-tools: download them, never commit (see adb/README.md)
+adb/*
+!adb/README.md

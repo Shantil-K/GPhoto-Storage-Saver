@@ -71,8 +71,9 @@ browser session (so it never needs your password or an API key) and your Pixel o
 - **Google Pixel Phone** (Pixel 1 through Pixel 5 have the permanent free-backup exemption this
   tool relies on) with USB debugging enabled — only needed for the Trash + Reupload / Push /
   Cleanup Pixel steps; Scan, Match, and Verify work without a phone connected
-- **ADB**: bundled in `adb/` for Windows, or installed via your system package manager on
-  Linux/macOS (e.g. `sudo apt install adb`)
+- **ADB**: the installers include it. When running from source, put Google's
+  [platform-tools](https://developer.android.com/tools/releases/platform-tools) in `adb/` (see
+  `adb/README.md`) or install it with your package manager (e.g. `sudo apt install adb`)
 
 ---
 

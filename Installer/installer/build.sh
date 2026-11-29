@@ -4,8 +4,8 @@
 # Requires (on the build machine, e.g. Linux): node, npm, curl, unzip, makensis (NSIS).
 #   sudo apt install -y nsis
 #
-# The installer bundles: the app source, adb/ (Windows platform-tools, already
-# in the repo), and a portable Windows Node.js runtime, so the target machine
+# The installer bundles: the app source, adb/ (Windows platform-tools, downloaded
+# from Google at build time), and a portable Windows Node.js runtime, so the target machine
 # needs nothing but Google Chrome pre-installed.
 set -euo pipefail
 
@@ -29,8 +29,14 @@ cp -r "$ROOT_DIR/source/api" "$ROOT_DIR/source/lib" "$ROOT_DIR/source/steps" \
 echo "==> Installing production dependencies (pure JS only, no native builds)"
 ( cd "$STAGE_DIR/source" && npm install --omit=dev --omit=optional --no-audit --no-fund )
 
-echo "==> Copying adb platform-tools"
-cp -r "$ROOT_DIR/adb" "$STAGE_DIR/adb"
+PLATFORM_TOOLS_ZIP="$BUILD_DIR/platform-tools-windows.zip"
+if [ ! -f "$PLATFORM_TOOLS_ZIP" ]; then
+  echo "==> Downloading Android platform-tools for Windows"
+  curl -sL -o "$PLATFORM_TOOLS_ZIP" "https://dl.google.com/android/repository/platform-tools-latest-windows.zip"
+fi
+echo "==> Extracting adb platform-tools"
+mkdir -p "$STAGE_DIR/adb"
+unzip -q -o -j "$PLATFORM_TOOLS_ZIP" "platform-tools/*" -d "$STAGE_DIR/adb"
 
 echo "==> Copying launcher + readme + icon"
 cp "$SCRIPT_DIR/Launch.bat" "$STAGE_DIR/Launch.bat"
